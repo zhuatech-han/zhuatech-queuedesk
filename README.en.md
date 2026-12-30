@@ -6,6 +6,14 @@
 
 Visitors take a ticket on their phones and see which counter to visit. Three counters share the same queue. Concurrent calls assign a ticket only once. Supervisors can review waiting times, service volumes and staff actions.
 
+For licensing or customization contact [han@zhuatech.cn](mailto:han@zhuatech.cn) or [jack@zhuatech.cn](mailto:jack@zhuatech.cn). WhatsApp [+86 17521234993](https://wa.me/8617521234993).
+
+[Screenshots](#screens-from-a-running-instance) · [Deployment](#deploy-with-the-operations-console) · [License](LICENSE)
+
+![Call the next ticket, repeat a call or finish service. A new call invalidates a pending no-show confirmation.](docs/images/enterprise/desk.png)
+
+Call the next ticket, repeat a call or finish service. A new call invalidates a pending no-show confirmation.
+
 ## Try one visit
 
 With Node.js 24.19, run `npm run demo`. Open [tickets](http://127.0.0.1:4320/#phone), [counters](http://127.0.0.1:4320/#desk) and the [lobby display](http://127.0.0.1:4320/#screen). Clear sample tickets in queue settings, take a ticket and call the next visitor. This in-memory demo needs no sign-in and resets on exit. For the standalone SQLite edition, run `npm run setup` followed by `npm start` on port 4321. See the [operator guide in Chinese](docs/operations.md).
@@ -35,10 +43,6 @@ Sign in to the assigned counter.
 Customers choose a service and see their counter when called.
 
 <img src="docs/images/enterprise/phone.png" width="280" alt="Take a ticket"> <img src="docs/images/enterprise/call.png" width="280" alt="Ticket called">
-
-Call the next ticket, repeat a call or finish service. A new call invalidates a pending no-show confirmation.
-
-![Call the next ticket, repeat a call or finish service. A new call invalidates a pending no-show confirmation.](docs/images/enterprise/desk.png)
 
 The lobby display shows the latest call, counter assignments and waiting count.
 
@@ -102,5 +106,3 @@ docker compose -p queuedeskqa --env-file .env.qa stop
 Include the version, reproduction steps and sanitized output in [issues](https://github.com/zhuatech-han/zhuatech-queuedesk/issues). Include regression tests and relevant screenshots with changes. Report security concerns privately to [han@zhuatech.cn](mailto:han@zhuatech.cn).
 
 Source is available for personal study, technical research and non-commercial exchange. Commercial use, private enterprise deployment and custom development require prior written authorization. Provided as is without warranty under the [ZhuaTech Non-Commercial Source License 1.0](LICENSE). [Third-party licenses](vendor/README.md) remain in force.
-
-For licensing or customization contact [han@zhuatech.cn](mailto:han@zhuatech.cn) or [jack@zhuatech.cn](mailto:jack@zhuatech.cn). WhatsApp [+86 17521234993](https://wa.me/8617521234993).
