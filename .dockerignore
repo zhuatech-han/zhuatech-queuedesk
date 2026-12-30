@@ -1,0 +1,10 @@
+*
+!*.js
+!package*.json
+!LICENSE
+!site.json
+!scripts/
+!vendor/
+!test/
+!public/
+**/.DS_Store

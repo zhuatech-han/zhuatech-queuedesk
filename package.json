@@ -1,0 +1,26 @@
+{
+  "name": "zhuatech-queuedesk",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js",
+    "test:ui": "node test/ui.js && node test/sync.js && node test/hall.js && node test/rules-ui.js",
+    "test:preview": "node test/preview.js",
+    "check": "node --check server.js && node --check public/app.js && node --check public/hall.js && node build.js && npm test",
+    "setup": "node scripts/setup.js",
+    "demo": "node server.js --demo",
+    "backup": "node scripts/backup.js",
+    "test:release": "node test/release.js",
+    "verify": "npm run check && npm run test:ui && npm run test:preview && npm run test:release"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "description": "知华排队 · 单厅窗口叫号系统"
+}
