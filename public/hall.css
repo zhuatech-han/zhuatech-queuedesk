@@ -1,0 +1,404 @@
+/* Copyright 2026 知华科技（上海如静知华信息科技有限公司） · https://www.zhuatech.cn/ · 商业授权微信 zhuatech / zhuatech2 */
+.hall .customer-head {
+  justify-content: flex-start;
+  gap: 8px;
+  padding-bottom: 12px;
+}
+.hall .customer-head span {
+  margin-left: auto;
+}
+.back-link {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 32px;
+  color: #333;
+}
+.hall-news,
+.hall-row,
+.hall-service,
+.hall-menu,
+.hall-groups,
+.hall-days,
+.hall > button.plain {
+  border-bottom: 1px solid #e5e5e5;
+}
+.hall-news {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 0;
+  color: #0064c8;
+}
+.hall-news i {
+  margin-top: 5px;
+}
+.hall-news a {
+  display: block;
+  line-height: 24px;
+  color: #555;
+}
+.hall-row,
+.hall-title,
+.hall-service,
+.hall > button.plain {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.hall-row,
+.hall > button.plain {
+  width: 100%;
+  min-height: 54px;
+  font-size: 14px;
+  color: #333;
+}
+.hall-row small,
+.hall > button.plain i {
+  margin-left: auto;
+  color: #666;
+}
+.hall-row i {
+  color: #777;
+}
+.hall-row:hover,
+.hall-news a:hover {
+  color: #0064c8;
+  text-decoration: none;
+  background: #fafafa;
+}
+.hall-service {
+  padding: 18px 0;
+  justify-content: space-between;
+  gap: 8px;
+}
+.hall-title h2,
+.article h2,
+.day-heading {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  margin: 0;
+}
+.hall-title h2 {
+  margin-right: 4px;
+}
+.hall-service .service-meta {
+  margin-top: 6px;
+  gap: 2px 14px;
+}
+.hall-service .next-btn {
+  min-width: 76px;
+  flex-shrink: 0;
+}
+.hall-service:has(> .hall-title) {
+  display: block;
+}
+.hall-service > .hall-title {
+  justify-content: space-between;
+}
+.hall-service > .hall-title span {
+  color: #555;
+}
+.hall-groups,
+.hall-days,
+.hall-menu {
+  display: flex;
+}
+.hall-groups .plain {
+  flex: 1;
+  height: 48px;
+  font-size: 14px;
+  border-bottom: 2px solid transparent;
+}
+.hall-groups [aria-pressed='true'] {
+  color: #0064c8;
+  border-color: currentColor;
+}
+.hall-days {
+  padding-bottom: 12px;
+  gap: 2px;
+}
+.hall-days button {
+  min-width: 0;
+  flex: 1;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 8px 0;
+  color: #666;
+}
+.hall-days b {
+  font-weight: 500;
+}
+.hall-days [aria-pressed='true'] {
+  background: #0064c8;
+  color: white;
+}
+.day-heading {
+  margin: 16px 0 8px;
+  font-size: 14px;
+}
+.hall-menu {
+  padding: 24px 0;
+}
+.hall-menu a {
+  flex: 1;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+.hall-menu i {
+  font-family: WindIcon;
+}
+.hall-menu i.next-icon-help,
+.hall-news i.next-icon-form {
+  font-family: NextIcon;
+}
+.hall-contact {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px 16px;
+  margin: 20px 0;
+  color: #666;
+}
+.hall-contact dd {
+  margin: 0;
+  color: #333;
+}
+.hall-cta {
+  display: block;
+  text-align: center;
+  color: white;
+  background: #0070cc;
+  line-height: 40px;
+  font-size: 14px;
+  margin: 16px 0;
+}
+.hall-cta:hover {
+  background: #0064c8;
+  text-decoration: none;
+}
+.cover {
+  margin: 15vh auto;
+  text-align: center;
+  max-width: 280px;
+}
+.cover i {
+  font-family: WindIcon;
+  color: #0064c8;
+}
+.cover i:before {
+  font-size: 56px;
+  width: auto;
+}
+.count-text {
+  text-align: center;
+  color: #666;
+}
+.count-text .plain {
+  color: #0064c8;
+}
+.hall .article {
+  margin: 20px 0;
+}
+.hall .article time {
+  display: block;
+  margin-top: 8px;
+  color: #666;
+}
+.hall .article p,
+.terms {
+  line-height: 1.8;
+  font-size: 14px;
+}
+.hall .article p {
+  margin: 20px 0;
+}
+.terms {
+  max-height: 160px;
+  overflow: auto;
+  margin: 20px 0;
+  border: 1px solid #dedede;
+  padding: 0 12px;
+}
+.terms ol {
+  list-style: decimal;
+  padding-left: 20px;
+}
+.terms li {
+  list-style: decimal;
+  margin: 16px 0;
+}
+.agree {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0;
+}
+.agree input {
+  margin: 0;
+  accent-color: #0064c8;
+}
+.hall > .row-actions {
+  gap: 20px;
+  justify-content: flex-end;
+}
+@media (max-width: 720px) {
+  .hall-service .next-btn {
+    min-width: 68px;
+    padding: 0 12px;
+    height: 40px;
+    font-size: 14px;
+  }
+  .hall-service .service-meta {
+    gap: 2px 10px;
+  }
+  .hall-service {
+    padding: 16px 0;
+  }
+  .hall .customer-head {
+    padding-bottom: 8px;
+  }
+}
+@media (max-width: 380px) {
+  .hall-service .service-meta span:first-child:not(:nth-last-child(2)) {
+    flex-basis: 100%;
+  }
+  .hall-days {
+    gap: 0;
+  }
+}
+
+.hall a.hall-cta:any-link {
+  color: #fff;
+  text-decoration: none;
+}
+.hall a.hall-row:any-link {
+  color: #333;
+}
+.hall a.hall-row:hover {
+  color: #0064c8;
+}
+.hall .hall-news + p {
+  margin: 16px 0;
+}
+.hall .back-link {
+  color: #333;
+}
+.hall .cover i.next-icon:before {
+  font-size: 48px;
+  line-height: 1.3;
+  width: auto;
+}
+.hall .hall-menu a {
+  gap: 8px;
+}
+.hall .hall-menu i.next-icon:before {
+  font-size: 22px;
+  line-height: 28px;
+}
+.hall .terms {
+  padding-inline: 20px;
+}
+.hall .terms ol {
+  padding-left: 16px;
+}
+
+.editor:has(#callRules) {
+  width: 560px;
+}
+#callRules label:not([hidden]) {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+#callRules label span {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#callRules small {
+  color: #666;
+}
+#callRules input,
+#callRules select {
+  font: inherit;
+  color: #333;
+  background: white;
+  border: 1px solid #ccc;
+  padding: 0 8px;
+  height: 32px;
+  width: 100%;
+}
+#callRules input {
+  width: 76px;
+}
+@media (max-width: 520px) {
+  #callRules label:not([hidden]) {
+    grid-template-columns: 76px 1fr;
+    margin-bottom: 8px;
+  }
+  #callRules small {
+    flex-basis: 100%;
+  }
+}
+
+#login {
+  display: grid;
+  gap: 12px;
+  max-width: 340px;
+  margin: 12vh auto 0;
+  padding: 24px;
+  border: 1px solid #e5e5e5;
+}
+#login input {
+  border: 1px solid #c4c6cf;
+  min-width: 0;
+  height: 36px;
+  padding: 0 8px;
+  font-size: 16px;
+}
+#login input:focus {
+  outline: 1px solid #0064c8;
+}
+.scores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+.scores button.next-btn {
+  min-width: 40px;
+  height: 40px;
+  padding: 0 8px;
+}
+
+.hall-title,
+.hall-news,
+.article,
+.hall-contact,
+.customer-head h1 {
+  overflow-wrap: anywhere;
+}
+.hall-title {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+.hall-title a {
+  white-space: nowrap;
+}
+.hall-service > div,
+.hall-news > div {
+  min-width: 0;
+}
+.route,
+.desks b {
+  overflow-wrap: anywhere;
+}
+.route {
+  flex-wrap: wrap;
+}
