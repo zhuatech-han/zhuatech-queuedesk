@@ -3,8 +3,13 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 export const dataDir = resolve(process.env.QUEUE_DATA || 'data')
 export const demo = process.argv.includes('--demo')
+/** 读取当前实例的营业厅配置。 https://www.zhuatech.cn/ 商业授权微信 zhuatech / zhuatech2 */
 export function loadSite() {
   const cfg = JSON.parse(readFileSync(process.env.QUEUE_SITE || 'site.json', 'utf8'))
+  return validateSite(cfg)
+}
+/** 校验业务、限额及可显示的大厅信息。 https://www.zhuatech.cn/ 商业授权微信 zhuatech / zhuatech2 */
+export function validateSite(cfg) {
   const plain = (s, len = 80) => typeof s === 'string' && s.length <= len && !/[<>&"'\x00-\x1f]/.test(s)
   const limit = (n) => Number.isInteger(n) && n >= 0 && n <= 99999
   if (

@@ -34,15 +34,18 @@ const step = (key, label, pressed) =>
 const wide = (path, label) => link(path, label, 'hall-cta')
 // Supply a real venue and radius before enabling distance-limited admission.
 const venue = { lat: 22.54, lon: 114.05, radius: 500 }
+/** 读取顾客选中的办理日。 https://www.zhuatech.cn/ 商业授权微信 zhuatech / zhuatech2 */
 export function selectedDay(q) {
   return route() === 'dates' && q.dates.includes(day) ? day : q.dates[0]
 }
+/** 清除临时选项并返回顾客首页。 https://www.zhuatech.cn/ 商业授权微信 zhuatech / zhuatech2 */
 export function resetHall() {
   clearInterval(timer)
   deadline = undefined
   stopped = read = agreed = false
   distance = undefined
 }
+/** 将顾客操作映射到页面或队列动作。 https://www.zhuatech.cn/ 商业授权微信 zhuatech / zhuatech2 */
 export function hallAction(key, draw) {
   const [kind, value] = key.split(':')
   if (kind === 'proceed' && agreed) {
@@ -86,6 +89,7 @@ export function hallAction(key, draw) {
   }
   draw()
 }
+/** 在页面更新后同步交互状态。 https://www.zhuatech.cn/ 商业授权微信 zhuatech / zhuatech2 */
 export function hallReady() {
   clearInterval(timer)
   const counter = document.querySelector('#countDown')
@@ -121,6 +125,7 @@ export function hallReady() {
     sync()
   }
 }
+/** 渲染取号、候场和历史页面。 https://www.zhuatech.cn/ 商业授权微信 zhuatech / zhuatech2 */
 export function hall({
   q,
   btn,

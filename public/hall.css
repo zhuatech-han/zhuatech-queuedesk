@@ -402,3 +402,32 @@
 .route {
   flex-wrap: wrap;
 }
+
+.brand .mark {
+  width: 26px;
+  height: 26px;
+  border-radius: 3px;
+  margin-right: -12px;
+}
+.sidebar .about {
+  display: block;
+  padding: 0 20px;
+  line-height: 40px;
+  color: #555;
+}
+.sidebar .about:hover {
+  color: #0064c8;
+}
+@media (max-width: 720px) {
+  .brand .mark {
+    margin-right: -4px;
+  }
+  .topbar .brand {
+    gap: 10px;
+  }
+}
+@media (max-width: 480px) {
+  .topbar time {
+    display: none;
+  }
+}

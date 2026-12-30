@@ -1,4 +1,8 @@
-# QueueDesk 1.0 操作与部署手册
+# QueueDesk 值班操作与单机部署
+
+[知华科技](https://www.zhuatech.cn/) · 商业授权微信 zhuatech / zhuatech2
+
+窗口操作适用于两个版本。员工账号、MySQL 部署与升级请查阅[管理手册](enterprise.md)。
 
 ## 在同一台电脑试用
 
@@ -29,7 +33,7 @@
 | 过号后取消 | 0 表示不开启。正数从首次过号起按分钟计算，开始办理后停止 |
 | 预计等待 | 动态模式优先参考当天同类业务首次呼叫间隔，样本不足时参考历史办理时长。也可按每号固定时长计算或隐藏 |
 
-## 持久化部署
+## 单机 SQLite 持久化部署
 
 安装 Node.js 24 与 npm，修改 `site.json` 后执行 `npm run setup`，分别保管一次性显示的四把密钥。执行 `npm start`，访问 [工作台](http://127.0.0.1:4321/#desk)。首次创建空库。演示端口 4320 与正式端口 4321 互相独立。
 
@@ -46,15 +50,15 @@
 ### Docker Compose
 
 ```sh
-docker compose build
-docker compose run --rm app npm run setup
-docker compose up -d
-docker compose ps
-docker compose exec app npm run backup
-docker compose cp app:/app/backups ./exported-backups
+docker compose -f compose.local.yaml build
+docker compose -f compose.local.yaml run --rm app npm run setup
+docker compose -f compose.local.yaml up -d
+docker compose -f compose.local.yaml ps
+docker compose -f compose.local.yaml exec app npm run backup
+docker compose -f compose.local.yaml cp app:/app/backups ./exported-backups
 ```
 
-容器以 node 用户运行。数据和备份分别保存在命名卷。需要停止时运行 `docker compose stop`。不要删除数据卷。单机只运行一个服务实例。
+容器以 node 用户运行。数据和备份分别保存在命名卷。需要停止时运行 `docker compose -f compose.local.yaml stop`。不要删除数据卷。单机只运行一个服务实例。
 
 ### 手机与大厅设备共用服务
 
@@ -64,7 +68,7 @@ docker compose cp app:/app/backups ./exported-backups
 
 ## 更换密钥与备份
 
-- 登录会话八小时有效，服务重启后失效。执行 `node scripts/setup.js 01` 轮换 01 号窗口密钥，其他可选值为 `02`、`03`、`admin`。随后重启。容器内可执行 `docker compose exec app node scripts/setup.js 01` 和 `docker compose restart app`。
+- 登录会话八小时有效，服务重启后失效。执行 `node scripts/setup.js 01` 轮换 01 号窗口密钥，其他可选值为 `02`、`03`、`admin`。随后重启。容器内可执行 `docker compose -f compose.local.yaml exec app node scripts/setup.js 01` 和 `docker compose -f compose.local.yaml restart app`。
 - `npm run backup` 生成一致的 SQLite 副本并校验完整性。将备份、`site.json` 和 `access.json` 分开保管，限制读取权限，禁止提交到 Git。
 - 恢复时先停止写入，保留原目录。在新目录放入已校验的副本并命名为 `queue.sqlite`。设置 `QUEUE_DATA` 指向新目录，运行 `npm run setup` 生成新密钥，或从受保护的备份恢复 `access.json`。核对大厅配置后启动。用管理员核对总数、当前号和队列顺序，核验后再切换入口。
 - 数据以单份队列快照存储，操作记录保留最近 150 条，号票历史不自动删除。长期使用需评估快照大小与数据保留周期。此版本没有多实例调度、员工个人审计或硬件驱动。

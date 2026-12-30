@@ -30,9 +30,11 @@ function validateRules(r) {
   return Object.fromEntries(Object.keys(defaults).map((key) => [key, r[key]]))
 }
 const dateFormat = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai' })
+/** 按上海日期计算连续七天的可预约日。 https://www.zhuatech.cn/ 商业授权微信 zhuatech / zhuatech2 */
 export function dates(now = Date.now()) {
   return Array.from({ length: 7 }, (_, i) => dateFormat.format(now + i * 86400000))
 }
+/** 选出当天或更早可叫的等候号。 https://www.zhuatech.cn/ 商业授权微信 zhuatech / zhuatech2 */
 export function ready(q, today = dates()[0]) {
   return q.tickets
     .filter((t) => t.status === 'waiting' && t.day <= today)
@@ -107,6 +109,7 @@ function miss(q, t, now) {
   t.status = 'waiting'
   t.desk = null
 }
+/** 处理已到期的过号及自动叫号动作。 https://www.zhuatech.cn/ 商业授权微信 zhuatech / zhuatech2 */
 export function advance(q, now = Date.now()) {
   let changed = false
   for (const t of [...q.tickets]) {
@@ -133,6 +136,7 @@ export function advance(q, now = Date.now()) {
   if (changed) q.revision = (q.revision || 0) + 1
   return changed
 }
+/** 建立空队列或带有示例号票的演示队列。 https://www.zhuatech.cn/ 商业授权微信 zhuatech / zhuatech2 */
 export function initial(demo = true) {
   const q = {
     epoch: randomUUID(),
@@ -163,6 +167,7 @@ export function initial(demo = true) {
   )
   return q
 }
+/** 计算顾客本人可见的排队状态。 https://www.zhuatech.cn/ 商业授权微信 zhuatech / zhuatech2 */
 export function view(q, owner) {
   return {
     ...q,
@@ -183,6 +188,7 @@ export function view(q, owner) {
     })),
   }
 }
+/** 校验版本、归属及状态后执行一次队列操作。 https://www.zhuatech.cn/ 商业授权微信 zhuatech / zhuatech2 */
 export function change(q, body, owner, site) {
   const { op, desk, id, service, epoch } = body
   check(epoch === q.epoch, '数据已更新，请刷新后重试')

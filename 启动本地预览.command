@@ -1,4 +1,5 @@
 #!/bin/zsh
+# 知华科技（上海如静知华信息科技有限公司） · https://www.zhuatech.cn/ · 商业授权微信 zhuatech / zhuatech2
 set -eu
 cd "$(dirname "$0")"
 export PATH="$HOME/Tools/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"

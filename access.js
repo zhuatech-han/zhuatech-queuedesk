@@ -7,6 +7,7 @@ export const roles = ['admin', '01', '02', '03']
 export const keysFile = join(dataDir, 'access.json')
 export const token = () => randomBytes(32).toString('base64url')
 export const digest = (value) => createHash('sha256').update(value, 'utf8').digest('hex')
+/** 检查当前身份是否可以执行目标窗口操作。 https://www.zhuatech.cn/ 商业授权微信 zhuatech / zhuatech2 */
 export function authorize(role, op, desk, demo = false) {
   if (['take', 'cancel', 'rate', 'like'].includes(op)) return true
   if (['demo', 'empty'].includes(op)) return demo
@@ -16,6 +17,7 @@ export function authorize(role, op, desk, demo = false) {
     (role === 'admin' || (roles.includes(role) && role === desk))
   )
 }
+/** 为单机模式建立登录与会话管理。 https://www.zhuatech.cn/ 商业授权微信 zhuatech / zhuatech2 */
 export function accessControl(isDemo) {
   const live = new Map(),
     attempts = new Map()

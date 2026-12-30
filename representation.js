@@ -20,6 +20,7 @@ function estimate(q, count, key, calls) {
   return Math.ceil((avg * count) / (60000 * Math.max(1, calls.length))) + ' 分钟'
 }
 
+/** 按访客和窗口权限裁剪队列快照。 https://www.zhuatech.cn/ 商业授权微信 zhuatech / zhuatech2 */
 export function snapshot(q, owner, role, site, preview) {
   const state = view(q, owner)
   const today = state.dates[0]

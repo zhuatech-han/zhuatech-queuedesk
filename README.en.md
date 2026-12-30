@@ -1,59 +1,106 @@
 [中文](README.md) | [English](README.en.md)
 
-# QueueDesk · Single-hall queue management
+# QueueDesk · Queue management for a single service hall
 
-[ZhiHua Technology (Shanghai Rujing Zhihua Information Technology Co., Ltd.)](https://www.zhuatech.cn/) · v1.0.0 · Node.js 24 and SQLite
+[ZhiHua Technology (Shanghai Rujing Zhihua Information Technology Co., Ltd.)](https://www.zhuatech.cn/) · v2.0.0 · Spring Boot, Vue 3 and MySQL 8.4
 
-QueueDesk connects a mobile ticket page, three service counters and a waiting-room display. The interface is in Chinese. The source license permits personal study, research and non-commercial exchange.
+Visitors take a ticket on their phones and see which counter to visit. Three counters share the same queue. Concurrent calls assign a ticket only once. Supervisors can review waiting times, service volumes and staff actions.
 
-## Try it locally
+## Try one visit
 
-Install Node.js 24 with npm and run `npm run demo` in the project directory. No package installation is needed at runtime. Open the [customer page](http://127.0.0.1:4320/#phone), [counter](http://127.0.0.1:4320/#desk) and [display](http://127.0.0.1:4320/#screen). Switch to counter 03 and call the next ticket. [Examples](http://127.0.0.1:4320/#phone/examples) include grouped and date-based entry points. Demo mode grants full control to local visitors, stores data in memory and resets on restart. Keep it on loopback.
+With Node.js 24.19, run `npm run demo`. Open [tickets](http://127.0.0.1:4320/#phone), [counters](http://127.0.0.1:4320/#desk) and the [lobby display](http://127.0.0.1:4320/#screen). Clear sample tickets in queue settings, take a ticket and call the next visitor. This in-memory demo needs no sign-in and resets on exit. For the standalone SQLite edition, run `npm run setup` followed by `npm start` on port 4321. See the [operator guide in Chinese](docs/operations.md).
 
-## Screens and workflow
+## Deploy with the operations console
 
-Operators can issue walk-in tickets, filter by service, call, recall, start or finish service, mark a no-show and pause an idle counter.
-
-![Counter queue and controls](docs/images/desk1366.png)
-
-Customers choose a service and a date within seven days including today. They can track their place, cancel while waiting and rate a completed visit once.
-
-| Choose a service | Select a date | Called to a counter |
-| --- | --- | --- |
-| ![Services](docs/images/phone390.png) | ![Dates](docs/images/dates390.png) | ![Call](docs/images/called390.png) |
-
-The full-screen display prioritizes outstanding calls. Voice announcements require a compatible browser with Chinese speech support.
-
-![Waiting-room display](docs/images/screen1366.png)
-
-| Inline no-show confirmation | Administrator settings |
-| --- | --- |
-| ![No-show](docs/images/missed390.png) | ![Automatic calls, timeouts, requeue and estimates](docs/images/rules-mobile.png) |
-
-## Run with persistent data
+Use Node.js 24.19, Docker Compose v2 with BuildKit and network access to the package registries. Run from the repository root.
 
 ```sh
-npm run setup
-npm start
+node scripts/init-env.js
+docker compose up -d --build --wait --wait-timeout 180
+curl -fsS http://127.0.0.1:4322/api/health
 ```
 
-Store the four keys separately when first displayed. The administrator can switch counters and set rules. A counter key controls only its assigned counter. Sign in at [the desk](http://127.0.0.1:4321/#desk). Use `#phone` and `#screen` on the same port for the other views. Startup creates an empty database. Run `npm run backup` for a verified copy. Protect the key file and the hall configuration separately.
+Sign in at the [counter](http://127.0.0.1:4322/#desk) as `admin` with the randomly generated `ADMIN_PASSWORD` from your private `.env`. Change it under staff accounts in the [console](http://127.0.0.1:4322/admin.html). Set up staff before opening the [ticket page](http://127.0.0.1:4322/#phone) and [display](http://127.0.0.1:4322/#screen).
 
-Edit [site.json](site.json) for the name, four services, two groups, notices, opening hours, contact information and daily quotas. Zero means unlimited. Restart after edits. For Docker, run `docker compose build`, `docker compose run --rm app npm run setup` and `docker compose up -d`. For remote access set `PUBLIC_ORIGIN` to the exact HTTPS origin, preserve Host and disable buffering for `/events` at the reverse proxy. See the [Chinese operations manual](docs/operations.md).
+Change `WEB_PORT` in .env before startup if necessary. `DATABASE_PASSWORD` and `MYSQL_ROOT_PASSWORD` belong to separate MySQL accounts. `ENGINE_SECRET` authenticates internal calls. The default binding is loopback only. For other devices, use a same-origin HTTPS reverse proxy and set `COOKIE_SECURE=true`. Keep credentials, logs and backups private. See [environment variables](.env.example).
 
-## Implementation and checks
+## Screens from a running instance
 
-- `server.js`, `access.js` and `representation.js` handle HTTP, session permissions, role-specific responses and server-sent events.
-- `queue.js` and `config.js` implement ordering, timeouts, quotas and configuration validation.
-- `public/` and `vendor/` contain the browser application, styles and local fonts.
-- `scripts/` and `test/` provide initialization, backups and regression tests.
+### Visitors, staff and lobby
 
-Run `npm run check` offline. For browser tests, run `npm ci` then `npm run verify` with Microsoft Edge installed. Alternatively install Chromium with `npx playwright install chromium` and run `CHANNEL=chromium npm run verify`. Tests use isolated storage.
+Sign in to the assigned counter.
 
-This version runs in one process with a SQLite snapshot for one small hall. History follows a browser cookie. Opening hours are informational. Location checks are demo-only. There is no integration with messaging services, printers or multi-site synchronization.
+![Sign in to the assigned counter.](docs/images/enterprise/login.png)
 
-## License and contact
+Customers choose a service and see their counter when called.
 
-The [ZhuaTech Non-Commercial Source License 1.0](LICENSE) requires prior written authorization for commercial use. [Third-party licenses](vendor/README.md) remain in force.
+<img src="docs/images/enterprise/phone.png" width="280" alt="Take a ticket"> <img src="docs/images/enterprise/call.png" width="280" alt="Ticket called">
 
-Contact [han@zhuatech.cn](mailto:han@zhuatech.cn) or [jack@zhuatech.cn](mailto:jack@zhuatech.cn) for commercial licensing or customization. WhatsApp [+86 17521234993](https://wa.me/8617521234993).
+Call the next ticket, repeat a call or finish service. A new call invalidates a pending no-show confirmation.
+
+![Call the next ticket, repeat a call or finish service. A new call invalidates a pending no-show confirmation.](docs/images/enterprise/desk.png)
+
+The lobby display shows the latest call, counter assignments and waiting count.
+
+![The lobby display shows the latest call, counter assignments and waiting count.](docs/images/enterprise/screen.png)
+
+### Operations console
+
+Filter by visit date, compare service volumes and export CSV.
+
+![Filter by visit date, compare service volumes and export CSV.](docs/images/enterprise/stats.png)
+
+Assign staff to departments, roles and counters. Disabling an account invalidates its sessions.
+
+![Assign staff to departments, roles and counters. Disabling an account invalidates its sessions.](docs/images/enterprise/accounts.png)
+
+Grant counter, reporting, export, audit and configuration permissions by role.
+
+![Grant counter, reporting, export, audit and configuration permissions by role.](docs/images/enterprise/role.png)
+
+Edit service names, quotas, announcements and opening information.
+
+![Edit service names, quotas, announcements and opening information.](docs/images/enterprise/site.png)
+
+[Mobile overview](docs/images/enterprise/mobile.png) · [Visit dates](docs/images/dates390.png) · [Missed calls](docs/images/missed390.png) · [Queue rules](docs/images/rules-mobile.png)
+
+## Architecture and data
+
+| Source | Responsibility |
+| --- | --- |
+| [public](public) | Book within seven days, cancel, rate a visit, issue tickets at a counter, call, pause and announce. The full deployment polls about every two seconds. |
+| [frontend](frontend) | Vue 3 and Vite for staff, departments, roles, menus, reports, settings and audit history. Nginx proxies the API. |
+| [backend](backend) | Java 21, Spring Boot, Spring Security, BCrypt, JPA and JDBC for sessions, authorization, transactions, reporting and audit |
+| [engine.js](engine.js) and [queue.js](queue.js) | Internal stateless Node.js 24 rule engine |
+| [Migrations](backend/src/main/resources/db/migration) | Flyway creates the directory and hall in V1, then tickets, audit records and indexes in V2 in the zhuatech_queuedesk database. |
+| [scripts](scripts) and [test](test) | Setup, backup, migration and browser checks |
+
+A new deployment starts with one hall, three roles, seven menu entries, an administrator and no tickets. Run `node scripts/database.js backup` before upgrading. New migrations run on startup. For recovery start only MySQL in a separate empty project, then run `node scripts/database.js restore-new FILE.sql` with the adjacent checksum before starting all services.
+
+For 1.x, stop writes and run `npm run backup` in the old directory. In a new deployment start the backend with its dependencies, then stop the backend. Run `node scripts/database.js import-v1 COPY.sqlite OLD_SITE.json` before accepting any tickets. Restart all services and verify counts. Recreate staff accounts. Keep the old database and credentials offline. See the [deployment and recovery guide in Chinese](docs/enterprise.md).
+
+## Verification and troubleshooting
+
+Use a POSIX shell and a fresh, isolated test database. The integration suite writes test records. Docker builds also run Maven tests, formatting checks, ESLint and a production frontend build.
+
+```sh
+npm ci --ignore-scripts
+npx playwright install chromium
+CHANNEL=chromium npm run verify
+WEB_PORT=14572 node scripts/init-env.js .env.qa
+docker compose -p queuedeskqa --env-file .env.qa up -d --build --wait --wait-timeout 180
+CHANNEL=chromium QUEUE_TEST_ENV=.env.qa npm run test:enterprise
+docker compose -p queuedeskqa --env-file .env.qa stop
+```
+
+- Check `docker compose ps` and `docker compose logs --tail=80 backend` for startup failures. Changing the initial password variable does not reset an existing account.
+- Check browser cookies and the hostname for missing tickets. Enable announcements manually and install a Chinese voice on the display device. Opening hours are informational. Distance checks are demo-only. Messaging, hardware printers and multi-site dispatch are outside this edition.
+- The queue snapshot grows with history. Assess capacity, access control, backup recovery and network isolation before deployment.
+
+## Contributions, support and license
+
+Include the version, reproduction steps and sanitized output in [issues](https://github.com/zhuatech-han/zhuatech-queuedesk/issues). Include regression tests and relevant screenshots with changes. Report security concerns privately to [han@zhuatech.cn](mailto:han@zhuatech.cn).
+
+Source is available for personal study, technical research and non-commercial exchange. Commercial use, private enterprise deployment and custom development require prior written authorization. Provided as is without warranty under the [ZhuaTech Non-Commercial Source License 1.0](LICENSE). [Third-party licenses](vendor/README.md) remain in force.
+
+For licensing or customization contact [han@zhuatech.cn](mailto:han@zhuatech.cn) or [jack@zhuatech.cn](mailto:jack@zhuatech.cn). WhatsApp [+86 17521234993](https://wa.me/8617521234993).

@@ -1,5 +1,7 @@
 // Copyright 2026 知华科技（上海如静知华信息科技有限公司） · https://www.zhuatech.cn/ · 商业授权微信 zhuatech / zhuatech2
 import { hall, hallAction, hallReady, resetHall, selectedDay } from './hall.js'
+const enterprise = document.documentElement.dataset.enterprise === '1'
+const api = enterprise ? '/api' : ''
 const pages = { desk: '窗口工作台', phone: '顾客取号', screen: '候场大屏' }
 const states = {
   waiting: '等候中',
@@ -90,12 +92,14 @@ let draft = '',
   menuOpen = false
 function header() {
   $('header').innerHTML =
-    `<div class="topbar">${xbtn('menu', 'toggle-left', '切换导航', 'menu-toggle')}<a class="brand" href="#desk"><strong>知华科技</strong><span>排队叫号</span></a><div class="spacer"></div>${page() === 'desk' ? `<time id="clock">${time(Date.now(), true)}</time>${q.role === 'admin' ? xbtn('settings', 'setting-line', '队列设置') : ''}${!q.preview && q.role !== 'guest' ? btn('logout', '退出', '', 'text') : ''}` : ''}</div>
+    `<div class="topbar">${xbtn('menu', 'toggle-left', '切换导航', 'menu-toggle')}<a class="brand" href="#desk"><img class="mark" src="/brand/logo.jpg" alt=""><strong>知华科技</strong><span>排队叫号</span></a><div class="spacer"></div>${page() === 'desk' ? `<time id="clock">${time(Date.now(), true)}</time>${q.role === 'admin' || q.manageRules ? xbtn('settings', 'setting-line', '队列设置') : ''}${!q.preview && (q.signedIn || q.role !== 'guest') ? btn('logout', '退出', '', 'text') : ''}` : ''}</div>
  <aside class="sidebar"><div class="sidebar-title">排队管理</div><nav aria-label="业务导航">${Object.entries(
    pages,
  )
    .map(([k, v]) => `<a href="#${k}" ${page() === k ? 'aria-current="page"' : ''}>${v}</a>`)
-   .join('')}${q.preview ? '<a href="#phone/examples">排队示例</a>' : ''}</nav></aside>`
+   .join(
+     '',
+   )}${q.preview ? '<a href="#phone/examples">排队示例</a>' : ''}${enterprise ? '<a href="/admin.html">运营管理</a>' : ''}<button type="button" class="plain about" data-do="about">关于系统</button></nav></aside>`
   setMenu(menuOpen)
 }
 function setMenu(value) {
@@ -351,10 +355,16 @@ function draw() {
   header()
   if (page() === 'desk' && q.role === 'guest') {
     $('#callAlert').textContent = ''
+    if (q.signedIn) {
+      $('main').innerHTML =
+        '<div class="workspace"><div class="empty">当前账号没有窗口权限　<a href="/admin.html">进入运营管理</a></div></div>'
+      return
+    }
     if (!$('#login'))
       $('main').innerHTML = `<div class="workspace"><form id="login" method="post">
     <h1>窗口登录</h1>
-    <label for="key">登录密钥</label>
+    ${enterprise ? '<label for="username">员工账号</label><input id="username" autocomplete="username" required maxlength="40">' : ''}
+    <label for="key">${enterprise ? '密码' : '登录密钥'}</label>
     <input id="key" type="password" autocomplete="current-password" required maxlength="80">
     <button type="submit" class="next-btn next-medium next-btn-primary">登录</button>
     </form></div>`
@@ -544,7 +554,7 @@ async function refresh() {
   if (busy) return
   const stamp = ++serial
   try {
-    const response = await fetch('/state', { signal: AbortSignal.timeout(4000) })
+    const response = await fetch(api + '/state', { signal: AbortSignal.timeout(4000) })
     if (!response.ok) {
       if (stamp === serial) syncStatus(false, response.status)
       return
@@ -586,9 +596,9 @@ async function submit(data) {
   ++serial
   document.body.classList.add('busy')
   try {
-    const res = await fetch('/change', {
+    const res = await fetch(api + '/change', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'X-Queue': '1' },
       body: JSON.stringify({ epoch: q.epoch, desk, ...data }),
       signal: AbortSignal.timeout(4500),
     })
@@ -654,14 +664,18 @@ async function sessionAction(url, key) {
   busy = true
   ++serial
   try {
-    const response = await fetch(url, {
+    const response = await fetch(api + url, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ key }),
+      headers: { 'Content-Type': 'application/json', 'X-Queue': '1' },
+      body: JSON.stringify(enterprise ? { login: $('#username')?.value, password: key } : { key }),
       signal: AbortSignal.timeout(4500),
     })
     if (!response.ok) {
-      toast((await response.json()).error || '请求失败')
+      toast(
+        response.status === 429
+          ? '尝试过于频繁，请稍后重试'
+          : (await response.json()).error || '请求失败',
+      )
       return
     }
     if (url === '/logout') {
@@ -680,7 +694,8 @@ async function sessionAction(url, key) {
 }
 document.addEventListener('submit', (e) => {
   e.preventDefault()
-  if (e.target.id === 'login') sessionAction('/login', $('#key').value.trim())
+  if (e.target.id === 'login')
+    sessionAction('/login', enterprise ? $('#key').value : $('#key').value.trim())
   if (e.target.matches('.filters')) query()
 })
 document.addEventListener('keydown', (e) => {
@@ -715,6 +730,13 @@ document.addEventListener('click', (e) => {
   if (!q) return
   const t = q.tickets.find((x) => x.id === id)
   switch (op) {
+    case 'about':
+      setMenu(false)
+      modal(
+        '关于系统',
+        '<p>知华科技排队叫号 · 2.0.0 公开源码学习版</p><p>上海如静知华信息科技有限公司<br><a href="https://www.zhuatech.cn/" target="_blank" rel="noopener">www.zhuatech.cn</a></p><p>未经书面授权不得商用。<br>商业授权微信　zhuatech / zhuatech2</p>',
+      )
+      break
     case 'logout':
       sessionAction('/logout')
       break
@@ -932,10 +954,12 @@ setInterval(() => {
     }
   }
 }, 1000)
-const source = new EventSource('/events')
-source.onmessage = refresh
-source.onerror = () => syncStatus(false)
+if (!enterprise) {
+  const source = new EventSource('/events')
+  source.onmessage = refresh
+  source.onerror = () => syncStatus(false)
+}
 window.addEventListener('online', refresh)
 window.addEventListener('offline', () => syncStatus(false))
-setInterval(refresh, 7000)
+setInterval(refresh, enterprise ? 2000 : 7000)
 refresh()
