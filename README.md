@@ -6,6 +6,14 @@
 
 适合单个营业厅的取号、窗口服务和候场显示。顾客在手机上看排队进度，三个窗口共用一条队列，主管按业务查看等候和办理情况。多个窗口同时呼叫时，同一张号票只会分配一次。
 
+商业授权或深度定制开发请联系知华科技。微信 `zhuatech`、`zhuatech2` · [微信二维码](#反馈与授权) · [han@zhuatech.cn](mailto:han@zhuatech.cn)
+
+[更多截图](#实际页面) · [部署说明](docs/enterprise.md) · [操作手册](docs/operations.md) · [非商业许可](LICENSE)
+
+![窗口按队首呼叫、重呼或办结。过号在原处确认，其他终端重呼后旧确认失效。](docs/images/enterprise/desk.png)
+
+窗口按队首呼叫、重呼或办结。过号在原处确认，其他终端重呼后旧确认失效。
+
 ## 先跑一次叫号
 
 安装 Node.js 24.19，执行 `npm run demo`。分别打开[顾客取号](http://127.0.0.1:4320/#phone)、[窗口工作台](http://127.0.0.1:4320/#desk)和[候场大屏](http://127.0.0.1:4320/#screen)。在队列设置清空示例，取一张号，再点「呼叫下一位」。演示免登录，数据只保留到进程退出。单机 SQLite 模式使用 `npm run setup`、`npm start`，默认端口 4321，详见[值班与单机手册](docs/operations.md)。
@@ -35,10 +43,6 @@ curl -fsS http://127.0.0.1:4322/api/health
 顾客按业务取号，叫到时可见目标窗口。
 
 <img src="docs/images/enterprise/phone.png" width="280" alt="顾客取号"> <img src="docs/images/enterprise/call.png" width="280" alt="到号提醒">
-
-窗口按队首呼叫、重呼或办结。过号在原处确认，其他终端重呼后旧确认失效。
-
-![窗口按队首呼叫、重呼或办结。过号在原处确认，其他终端重呼后旧确认失效。](docs/images/enterprise/desk.png)
 
 候场大屏显示当前叫号、各窗口和等候人数。
 
