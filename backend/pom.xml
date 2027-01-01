@@ -10,7 +10,7 @@
   </parent>
   <groupId>cn.zhuatech</groupId>
   <artifactId>zhuatech-queuedesk</artifactId>
-  <version>2.0.0</version>
+  <version>2.1.0</version>
   <name>知华科技排队叫号公开源码学习版</name>
   <url>https://www.zhuatech.cn/</url>
   <organization>

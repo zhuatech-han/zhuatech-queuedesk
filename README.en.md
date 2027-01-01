@@ -2,7 +2,7 @@
 
 # QueueDesk · Queue management for a single service hall
 
-[ZhiHua Technology (Shanghai Rujing Zhihua Information Technology Co., Ltd.)](https://www.zhuatech.cn/) · v2.0.0 · Spring Boot, Vue 3 and MySQL 8.4
+[ZhiHua Technology (Shanghai Rujing Zhihua Information Technology Co., Ltd.)](https://www.zhuatech.cn/) · v2.1.0 · Spring Boot, Vue 3 and MySQL 8.4
 
 Visitors take a ticket on their phones and see which counter to visit. Three counters share the same queue. Concurrent calls assign a ticket only once. Supervisors can review waiting times, service volumes and staff actions.
 
@@ -58,6 +58,14 @@ Assign staff to departments, roles and counters. Disabling an account invalidate
 
 ![Assign staff to departments, roles and counters. Disabling an account invalidates its sessions.](docs/images/enterprise/accounts.png)
 
+Search by name or account and filter by status. View or edit an employee without losing your place in the list.
+
+![Employee details](docs/images/enterprise/staff-detail.png)
+
+![Edit employee](docs/images/enterprise/staff-edit.png)
+
+<img src="docs/images/enterprise/staff-phone.png" width="224" alt="Staff list"> <img src="docs/images/enterprise/staff-view.png" width="224" alt="Details"> <img src="docs/images/enterprise/staff-form.png" width="224" alt="Edit">
+
 Grant counter, reporting, export, audit and configuration permissions by role.
 
 ![Grant counter, reporting, export, audit and configuration permissions by role.](docs/images/enterprise/role.png)
@@ -94,6 +102,7 @@ CHANNEL=chromium npm run verify
 WEB_PORT=14572 node scripts/init-env.js .env.qa
 docker compose -p queuedeskqa --env-file .env.qa up -d --build --wait --wait-timeout 180
 CHANNEL=chromium QUEUE_TEST_ENV=.env.qa npm run test:enterprise
+CHANNEL=chromium QUEUE_TEST_ENV=.env.qa node test/console.js
 docker compose -p queuedeskqa --env-file .env.qa stop
 ```
 

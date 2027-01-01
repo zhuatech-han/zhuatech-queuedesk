@@ -734,7 +734,7 @@ document.addEventListener('click', (e) => {
       setMenu(false)
       modal(
         '关于系统',
-        '<p>知华科技排队叫号 · 2.0.0 公开源码学习版</p><p>上海如静知华信息科技有限公司<br><a href="https://www.zhuatech.cn/" target="_blank" rel="noopener">www.zhuatech.cn</a></p><p>未经书面授权不得商用。<br>商业授权微信　zhuatech / zhuatech2</p>',
+        '<p>知华科技排队叫号 · 2.1.0 公开源码学习版</p><p>上海如静知华信息科技有限公司<br><a href="https://www.zhuatech.cn/" target="_blank" rel="noopener">www.zhuatech.cn</a></p><p>未经书面授权不得商用。<br>商业授权微信　zhuatech / zhuatech2</p>',
       )
       break
     case 'logout':
